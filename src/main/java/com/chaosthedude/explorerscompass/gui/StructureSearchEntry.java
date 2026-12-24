@@ -5,9 +5,9 @@ import com.chaosthedude.explorerscompass.util.StructureUtils;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -52,13 +52,13 @@ public class StructureSearchEntry extends ObjectSelectionList.Entry<StructureSea
 	}
 
 	@Override
-	public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+	public void extractContent(GuiGraphicsExtractor guiGraphics, boolean isHovering) {
 		if (xpLevels > 0) {
 			int spriteSize = (int) (getHeight() * 0.4F);
 			int spriteBorder = (getHeight() - spriteSize) / 2;
 			int spriteIndex = xpLevels - 1;
 			Identifier spriteId = isEnabled() ? ENABLED_LEVEL_SPRITES[spriteIndex] : DISABLED_LEVEL_SPRITES[spriteIndex];
-			guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, spriteId, getX() + getWidth() - spriteSize - spriteBorder, getY() + spriteBorder, spriteSize, spriteSize);
+			guiGraphics.blitSprite(GuiPipeline.TEXTURED, spriteId, getX() + getWidth() - spriteSize - spriteBorder, getY() + spriteBorder, spriteSize, spriteSize);
 		}
 
 		int nameColor = isEnabled() ? 0xffffffff : 0xff808080;

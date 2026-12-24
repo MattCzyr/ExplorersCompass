@@ -14,7 +14,7 @@ public class TransparentButton extends Button {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+	public void extractContents(GuiGraphicsExtractor guiGraphics) {
 		if (visible) {
 			Minecraft mc = Minecraft.getInstance();
 			int color = RenderUtils.getBackgroundColor(active, isHovered);

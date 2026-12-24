@@ -79,9 +79,9 @@ public class ExplorersCompassScreen extends Screen {
 			structuresMatchingSearch = new ArrayList<Identifier>(allowedStructures);
 			selectionList = addRenderableWidget(new StructureSearchList(this, minecraft, player, foundStructureId, 130, 40, width - 140, height - 50, 50));
 
-			teleportButton.visible = ExplorersCompass.canTeleport;
-			searchForNextButton.visible = ExplorersCompass.maxNextSearches > 0;
-			if (searchForNextButton.visible) {
+			teleportButton.setVisible(ExplorersCompass.canTeleport);
+			searchForNextButton.setVisible(ExplorersCompass.maxNextSearches > 0);
+			if (searchForNextButton.isVisible()) {
 				sortByButton.setPosition(10, 125);
 			} else {
 				sortByButton.setPosition(10, 100);
@@ -92,8 +92,8 @@ public class ExplorersCompassScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 		guiGraphics.centeredText(font, title, 65, 15, 0xffffffff);
 	}
 	
@@ -136,7 +136,7 @@ public class ExplorersCompassScreen extends Screen {
 	}
 
 	public void searchForNext() {
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 		ClientPlayNetworking.send(new SearchForNextPacket());
 		minecraft.gui.setScreen(null);
 	}
@@ -187,7 +187,7 @@ public class ExplorersCompassScreen extends Screen {
 		searchForNextButton = addRenderableWidget(new TransparentButton(10, 90, 110, 20, Component.translatable("string.explorerscompass.searchForNext"), (onPress) -> {
 			searchForNext();
 		}));
-		searchForNextButton.visible = ExplorersCompass.maxNextSearches > 0;
+		searchForNextButton.setVisible(ExplorersCompass.maxNextSearches > 0);
 		searchForNextButton.active = false;
 		
 		sortByButton = addRenderableWidget(new TransparentButton(10, 125, 110, 20, Component.translatable("string.explorerscompass.sortBy").append(Component.literal(": " + sortingCategory.getLocalizedName())), (onPress) -> {
@@ -195,14 +195,14 @@ public class ExplorersCompassScreen extends Screen {
 			sortByButton.setMessage(Component.translatable("string.explorerscompass.sortBy").append(Component.literal(": " + sortingCategory.getLocalizedName())));
 			selectionList.refreshList(true);
 		}));
-		if (!searchForNextButton.visible) {
+		if (!searchForNextButton.isVisible()) {
 			sortByButton.setPosition(10, 100);
 		}
 		
 		teleportButton = addRenderableWidget(new TransparentButton(width - 120, 10, 110, 20, Component.translatable("string.explorerscompass.teleport"), (onPress) -> {
 			teleport();
 		}));
-		teleportButton.visible = ExplorersCompass.canTeleport;
+		teleportButton.setVisible(ExplorersCompass.canTeleport);
 		teleportButton.active = false;
 		
 		cancelButton = addRenderableWidget(new TransparentButton(10, height - 30, 110, 20, Component.translatable("gui.cancel"), (onPress) -> {
