@@ -95,7 +95,7 @@ public abstract class StructureSearchWorker<T extends StructurePlacement> implem
 
 				ChunkAccess chunkAccess = level.getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.STRUCTURE_STARTS);
 				StructureStart structureStart = level.structureManager().getStartForStructure(structure, chunkAccess);
-				if (structureStart != null && structureStart.isValid()) {
+				if (structureStart != null && !structureStart.getPieces().isEmpty()) {
 					return Pair.of(placement.getLocatePos(structureStart.getChunkPos()), structure);
 				}
 			}
